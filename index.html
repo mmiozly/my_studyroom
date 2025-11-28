@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/icon2.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/icon2.png">
+  <title>Welcome to Study Room</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 배경 (집중모드 on/off) -->
+  <div id="bg-layer">
+    <img id="bg-on"  class="bg-img" src="assets/images/bg-on.png"  alt="focus mode on (no deco)">
+    <img id="bg-off" class="bg-img active" src="assets/images/bg-off.png" alt="focus mode off (with deco)">
+  </div>
+
+  <!-- SIDE NAV CLICK AREA (투명 클릭 영역 + 글씨만) -->
+<div class="side-tabs">
+  <div class="tab-area tab-timer" data-target="timerWidget">Timer</div>
+  <div class="tab-area tab-dday" data-target="ddayWidget">D-Day</div>
+  <div class="tab-area tab-memo" data-target="memoWidget">ToDo</div>
+
+  <!-- Deco Toggle 버튼 -->
+  <button id="decoToggle" class="deco-toggle-tab">Deco On / Off</button>
+</div>
+
+
+  <!-- 전체 컨테이너 (위젯들) -->
+  <main class="desk">
+
+    <!-- MUSIC PLAYER -->
+    <section id="playerWidget" class="widget widget-player" style="left:80px; top:80px;">
+      <div class="drag-handle"></div>
+      <div class="player-shell">
+        <!-- 플레이어 본체 이미지 -->
+        <img src="assets/images/cd-player.png" alt="cd player" class="player-bg">
+        <!-- 회전 CD -->
+        <img id="cd" src="assets/images/cd.png" alt="cd" class="player-cd">
+        <!-- 플레이선 버튼 -->
+        <button id="playBtn" class="playline-btn">
+          <img src="assets/images/player-line.png" alt="play line">
+        </button>
+      </div>
+      <audio id="bgm" src="assets/music/track1.mp3" loop></audio>
+    </section>
+
+
+    <!-- D-DAY WIDGET (배경: 디데이.png) -->
+    <section id="ddayWidget" class="widget widget-dday draggable" style="left:480px; top:80px;">
+      <div class="drag-handle" aria-hidden="true"></div>
+      <div class="widget-inner">
+        <label for="ddate">Target date:</label>
+        <input type="date" id="ddate">
+        <div id="ddayDisplay" class="dday-display">No date set</div>
+      </div>
+    </section>
+
+    <!-- TIMER WIDGET (배경: 타이머.png) -->
+    <section id="timerWidget" class="widget widget-timer draggable" style="left:480px; top:310px;">
+      <div class="drag-handle" aria-hidden="true"></div>
+      <div class="widget-inner">
+        <div id="timerDisplay" class="timer-display">25:00</div>
+        <div class="timer-controls">
+          <button id="startTimer">Start</button>
+          <button id="stopTimer">Stop</button>
+          <button id="resetTimer">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STICKER MEMO / TO-DO (배경: 스티커메모.png) -->
+    <section id="memoWidget" class="widget widget-memo draggable" style="left:480px; top:310px;">
+      <div class="drag-handle" aria-hidden="true"></div>
+      <div class="widget-inner">
+        <form id="todoForm">
+          <input id="todoInput" placeholder="Add a task..." autocomplete="off" />
+          <button type="submit">Add</button>
+        </form>
+        <ul id="todoList" class="todo-list"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 배경 음악 -->
+  <audio id="bgm" src="assets/music/bgm.mp3" loop></audio>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
